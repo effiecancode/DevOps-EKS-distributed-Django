@@ -2,3 +2,6 @@
 
 **/.terraform/*
 **/.terraform*
+
+# ignore docker-compose.yml - only use for Local development and testing
+docker-compose.yml
