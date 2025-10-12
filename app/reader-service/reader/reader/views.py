@@ -27,4 +27,4 @@ def deleteBook(request, pk):
         book = Library.objects.get(id=pk)
         book.delete()
 
-        return Response('Event was deleted')
+        return Response('Book was deleted')
