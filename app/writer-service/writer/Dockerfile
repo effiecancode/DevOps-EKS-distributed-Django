@@ -26,6 +26,9 @@ COPY ../../requirements.txt .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
+# Copy shared module first
+COPY ../../shared /app/shared
+
 # Copy project files
 COPY . .
 
