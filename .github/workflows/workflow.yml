@@ -55,3 +55,8 @@ jobs:
         docker build -t $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:latest .
         docker push $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:$IMAGE_TAG
         docker push $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:latest
+
+    - name: Deploy to ECS
+      run: |
+        aws ecs update-service --cluster django-api-uat-cluster --service django-api-uat-service1 --force-new-deployment --region $AWS_REGION
+        aws ecs update-service --cluster django-api-uat-cluster --service django-api-uat-service2 --force-new-deployment --region $AWS_REGION
