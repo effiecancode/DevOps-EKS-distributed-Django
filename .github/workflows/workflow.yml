@@ -50,7 +50,7 @@ jobs:
       run: |
         cd app/writer-service/writer
         cp ../../requirements.txt .
-        cp ../../../.env .
+        cp ../../.env .
         docker build -t $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:$IMAGE_TAG .
         docker build -t $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:latest .
         docker push $ECR_REGISTRY/$ECR_REPOSITORY_WRITER:$IMAGE_TAG
