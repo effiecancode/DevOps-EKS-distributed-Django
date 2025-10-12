@@ -1,7 +1,8 @@
 # WAF Web ACL
 resource "aws_wafv2_web_acl" "main" {
-  name  = "${var.project_name}-${var.environment}-waf"
-  scope = "CLOUDFRONT"
+  provider = aws.us_east_1
+  name     = "${var.project_name}-${var.environment}-waf"
+  scope    = "CLOUDFRONT"
 
   default_action {
     allow {}

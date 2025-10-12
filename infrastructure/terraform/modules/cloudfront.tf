@@ -48,7 +48,7 @@ resource "aws_cloudfront_distribution" "main" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.acm_certificate.arn
+    acm_certificate_arn      = aws_acm_certificate.cloudfront_certificate.arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }
@@ -59,5 +59,5 @@ resource "aws_cloudfront_distribution" "main" {
     Name = "${var.project_name}-${var.environment}-cloudfront"
   }
 
-  depends_on = [aws_acm_certificate_validation.acm_certificate_validation]
+  depends_on = [aws_acm_certificate_validation.cloudfront_certificate_validation]
 }
