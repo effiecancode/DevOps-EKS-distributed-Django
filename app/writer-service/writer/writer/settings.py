@@ -12,18 +12,11 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import os
-import sys
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+import dotenv
+dotenv.load_dotenv()
+
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Add the app directory to Python path to access shared modules
-APP_DIR = BASE_DIR.parent.parent.parent / 'app'
-sys.path.insert(0, str(APP_DIR))
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -32,10 +25,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-j6w-mz4)@!y_-%f86^2tojhi6=&=p8p5)yj&*=9m_4qz*6j73p'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+DEBUG = True
 
-ALLOWED_HOSTS = ['*']  # Allow ALB health checks
+ALLOWED_HOSTS = ['*',
+                 'django-api-uat-alb-869293035.eu-west-1.elb.amazonaws.com',
+                 'localhost',]
 
+CSRF_TRUSTED_ORIGINS = ['django-api-uat-alb-869293035.eu-west-1.elb.amazonaws.com']
 
 # Application definition
 
@@ -49,6 +45,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'writer'
 ]
+
+REST_FRAMEWORK = {'DEFAULT_PAGINATION_CLASS': ['rest_framework.parsers.JSONParser']}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
