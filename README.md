@@ -111,11 +111,11 @@ docker-compose exec reader-service python manage.py test
 docker-compose exec writer-service python manage.py test
 ```
 
-## 🏗️ Infrastructure Architecture
+## Infrastructure Architecture
 
 ### Terraform Module Breakdown
 
-Our infrastructure consists of **21 specialized Terraform modules** providing enterprise-grade AWS architecture:
+The infrastructure consists of **21 specialized Terraform modules** providing enterprise-grade AWS architecture:
 
 #### **Core Infrastructure (5 modules)**
 - **VPC**: 3-tier network architecture with public, private app, and private data subnets
@@ -191,7 +191,7 @@ Our infrastructure consists of **21 specialized Terraform modules** providing en
 - Security settings and compliance controls
 - Monitoring thresholds and alerting preferences
 
-## ☁️ AWS Deployment
+## AWS Deployment
 
 ### Infrastructure Provisioning
 
