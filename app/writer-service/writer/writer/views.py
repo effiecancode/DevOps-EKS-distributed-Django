@@ -63,3 +63,10 @@ def updateBook(request, pk):
         serializer.save()
         return Response(serializer.data)
     return Response(serializer.errors, status=400)
+
+#delete a Book
+@api_view(['DELETE'])
+def deleteBook(request, pk):
+    book = Library.objects.get(id=pk)
+    book.delete()
+    return Response('Book was deleted')

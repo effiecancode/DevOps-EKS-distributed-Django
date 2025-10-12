@@ -4,37 +4,14 @@
 
 ## Architecture Overview
 
-![AWS Architecture](https://i.imgur.com/n2FMuHV.png)
+![AWS Architecture](https://i.imgur.com/ACkVRNi.png)
 
 ### CQRS Implementation
 
 | Service | Responsibility | Operations | Port | Optimization |
 |---------|---------------|------------|------|-------------|
-| **Reader Service** | Data Retrieval | `GET`, `DELETE` | 8000 | Read-heavy workloads, caching |
-| **Writer Service** | Data Manipulation | `POST`, `PUT`, `PATCH` | 8001 | Write consistency, validation |
-
-### Infrastructure Components
-
-```mermaid
-graph TB
-    Internet([Internet]) --> ALB[Application Load Balancer]
-    ALB --> ECS1[Reader Service<br/>ECS Fargate]
-    ALB --> ECS2[Writer Service<br/>ECS Fargate]
-    ECS1 --> RDS[(PostgreSQL RDS)]
-    ECS2 --> RDS
-
-    subgraph "AWS VPC"
-        subgraph "Public Subnets"
-            ALB
-            NAT[NAT Gateway]
-        end
-        subgraph "Private Subnets"
-            ECS1
-            ECS2
-            RDS
-        end
-    end
-```
+| **Reader Service** | Data Retrieval | `GET` GET /books/, GET /books/{id}/ | 8000 | Read-heavy workloads, caching |
+| **Writer Service** | Data Manipulation | `POST` /books/create/, `PUT` /books/{id}/update/, `DELETE` /books/{id}/delete/| 8001 | Write consistency, validation |
 
 ## Key Features
 

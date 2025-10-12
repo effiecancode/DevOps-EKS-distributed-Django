@@ -6,5 +6,5 @@ urlpatterns = [
     path('health/', views.health_check, name='health'),
     path('books/', views.getBooks, name='get-books'),
     path('books/<int:pk>/', views.getBook, name='get-book'),
-    path('books/<int:pk>/delete/', views.deleteBook, name='delete-book'),
+
 ]

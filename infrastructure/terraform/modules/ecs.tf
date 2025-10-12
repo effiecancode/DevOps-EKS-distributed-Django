@@ -162,7 +162,7 @@ resource "aws_ecs_service" "ecs_service1" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.alb_target_group.arn
+    target_group_arn = aws_lb_target_group.reader_target_group.arn
     container_name   = "${var.project_name}-${var.environment}-service1-container"
     container_port   = 8000
   }
@@ -189,7 +189,7 @@ resource "aws_ecs_service" "ecs_service2" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.alb_target_group.arn
+    target_group_arn = aws_lb_target_group.writer_target_group.arn
     container_name   = "${var.project_name}-${var.environment}-service2-container"
     container_port   = 8000
   }

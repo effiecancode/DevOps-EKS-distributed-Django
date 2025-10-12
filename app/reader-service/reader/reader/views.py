@@ -26,9 +26,3 @@ def getBook(request, pk):
     serializer = LibrarySerializer(book, many=False)
     return Response(serializer.data)
 
-#delete a Book
-@api_view(['DELETE'])
-def deleteBook(request, pk):
-    book = Library.objects.get(id=pk)
-    book.delete()
-    return Response('Book was deleted')
