@@ -46,23 +46,23 @@ resource "aws_ecs_task_definition" "ecs_task_definition_service1" {
 
       environment = [
         {
-          name = "PG_USER"
+          name = "DB_USER"
           value = var.db_user
         },
         {
-          name = "PG_PASSWORD"
+          name = "DB_PASSWORD"
           value = var.db_password
         },
         {
-          name = "PG_DB"
+          name = "DB_NAME"
           value = var.db_name
         },
         {
-          name = "PG_HOST"
+          name = "DB_HOST"
           value = aws_db_instance.database_instance.endpoint
         },
         {
-          name = "PG_PORT"
+          name = "DB_PORT"
           value = tostring(var.db_port)
         }
       ]
@@ -108,23 +108,23 @@ resource "aws_ecs_task_definition" "ecs_task_definition_service2" {
 
       environment = [
         {
-          name = "PG_USER"
+          name = "DB_USER"
           value = var.db_user
         },
         {
-          name = "PG_PASSWORD"
+          name = "DB_PASSWORD"
           value = var.db_password
         },
         {
-          name = "PG_DB"
+          name = "DB_NAME"
           value = var.db_name
         },
         {
-          name = "PG_HOST"
+          name = "DB_HOST"
           value = aws_db_instance.database_instance.endpoint
         },
         {
-          name = "PG_PORT"
+          name = "DB_PORT"
           value = tostring(var.db_port)
         }
       ]

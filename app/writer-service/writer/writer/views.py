@@ -1,11 +1,16 @@
 # The app's controllers
 
 from django.shortcuts import render
+from django.http import JsonResponse
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 
 from shared.models import Library
 from shared.serializers import LibrarySerializer
+
+# Health check endpoint
+def health_check(request):
+    return JsonResponse({'status': 'healthy', 'service': 'writer'})
 
 #create a book
 @api_view(['POST'])

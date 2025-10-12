@@ -29,9 +29,9 @@ sys.path.insert(0, str(APP_DIR))
 SECRET_KEY = 'django-insecure--d7htzst+!@puo0-#dz2dt6+a2sk@x25dmwplob1m2(eh+hdbk'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']  # Allow ALB health checks
 
 
 # Application definition
