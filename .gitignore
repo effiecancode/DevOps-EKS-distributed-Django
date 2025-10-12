@@ -1,5 +1,7 @@
 # .env
 
+**/terraform.tfvars
+
 **/.terraform/*
 **/.terraform*
 
