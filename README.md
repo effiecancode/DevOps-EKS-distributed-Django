@@ -16,30 +16,37 @@
 ## Key Features
 
 ### DevOps & Infrastructure
-- **Infrastructure as Code**: Complete Terraform automation
+- **Infrastructure as Code**: 21-module Terraform architecture with enterprise-grade automation
 - **CI/CD Pipeline**: GitHub Actions with automated testing and deployment
-- **Container Orchestration**: AWS ECS Fargate with auto-scaling
-- **Load Balancing**: Application Load Balancer with SSL termination
-- **Service Discovery**: ECS native service discovery
+- **Container Orchestration**: Dual ECS Fargate services with independent scaling
+- **Load Balancing**: Application Load Balancer with path-based routing for microservices
+- **Service Discovery**: ECS native service discovery with health checks
 
 ### Security & Compliance
-- **Network Security**: VPC with private subnets, security groups
+- **Network Security**: 3-tier VPC architecture with multi-layered security groups
+- **Web Application Firewall**: WAF v2 with custom security rules
 - **Data Encryption**: RDS encryption at rest and in transit
-- **SSL/TLS**: ACM certificates with automatic renewal
+- **SSL/TLS**: ACM certificates with automatic renewal and validation
 - **IAM**: Least privilege access with role-based permissions
-- **Secrets Management**: AWS Systems Manager Parameter Store
+- **Secrets Management**: AWS Secrets Manager with rotation capabilities
+- **Audit Logging**: CloudTrail with S3 storage and integrity validation
+- **Network Monitoring**: VPC Flow Logs with S3 archival
 
 ### Observability
-- **Monitoring**: CloudWatch metrics and alarms
-- **Logging**: Centralized logging with CloudWatch Logs
-- **Health Checks**: Application and infrastructure health monitoring
-- **Alerting**: Automated notifications for critical events
+- **Monitoring**: Dedicated CloudWatch ECS monitoring with custom dashboards
+- **Logging**: Centralized logging with CloudWatch Logs and structured log streams
+- **Health Checks**: Application and infrastructure health monitoring with ALB integration
+- **Alerting**: Multi-tier alerting system with email notifications
+- **Performance Metrics**: CPU, memory, network, and application-level metrics
+- **Audit Trail**: Complete infrastructure change tracking via CloudTrail
 
 ### Performance & Scalability
-- **Auto Scaling**: ECS service auto-scaling based on CPU/memory
-- **Database**: RDS with automated backups and point-in-time recovery
-- **Caching**: Optimized for read-heavy workloads
+- **Auto Scaling**: ECS service auto-scaling with Auto Scaling Groups
+- **Content Delivery**: CloudFront CDN with global edge locations
+- **Database**: Multi-AZ RDS with automated backups and point-in-time recovery
+- **Caching**: Optimized for read-heavy workloads with CloudFront caching
 - **Resource Optimization**: Container resource limits and reservations
+- **Load Distribution**: Path-based routing for optimal service separation
 
 ## Quick Start
 
@@ -104,6 +111,86 @@ docker-compose exec reader-service python manage.py test
 docker-compose exec writer-service python manage.py test
 ```
 
+## 🏗️ Infrastructure Architecture
+
+### Terraform Module Breakdown
+
+Our infrastructure consists of **21 specialized Terraform modules** providing enterprise-grade AWS architecture:
+
+#### **Core Infrastructure (5 modules)**
+- **VPC**: 3-tier network architecture with public, private app, and private data subnets
+- **Security Groups**: Multi-layered security with least-privilege access
+- **NAT Gateway**: Secure outbound internet access for private subnets
+- **Route 53**: DNS management with health checks
+- **ACM**: SSL/TLS certificate automation with validation
+
+#### **Compute & Container Services (4 modules)**
+- **ECS**: Dual Fargate services with independent task definitions
+- **ECS Roles**: IAM roles with granular permissions for task execution
+- **ECR**: Container registries for reader and writer services
+- **Auto Scaling Groups**: Dynamic scaling based on demand
+
+#### **Data & Storage (3 modules)**
+- **RDS**: PostgreSQL with Multi-AZ deployment capability
+- **S3**: VPC Flow Logs storage with lifecycle policies
+- **Secrets Manager**: Secure credential storage with rotation
+
+#### **Security & Compliance (3 modules)**
+- **WAF**: Web Application Firewall with custom security rules
+- **CloudTrail**: Comprehensive audit logging and compliance
+- **VPC Flow Logs**: Network traffic monitoring and analysis
+
+#### **Monitoring & Observability (3 modules)**
+- **CloudWatch**: Custom dashboards and metric collection
+- **CloudWatch ECS**: Specialized ECS monitoring and alerting
+- **Log Groups**: Centralized logging with retention policies
+
+#### **Performance & CDN (3 modules)**
+- **Application Load Balancer**: Path-based routing with health checks
+- **CloudFront**: Global CDN with edge caching
+- **Target Groups**: Service-specific load balancing
+
+### Network Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        Internet Gateway                     │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────┴───────────────────────────────────────┐
+│                    Public Subnets (2 AZs)                  │
+│  ┌─────────────────┐              ┌─────────────────────┐   │
+│  │   NAT Gateway   │              │  Application LB     │   │
+│  │      AZ-1       │              │     (SSL Term)      │   │
+│  └─────────────────┘              └─────────────────────┘   │
+└─────────────────────┬───────────────────┬───────────────────┘
+                      │                   │
+┌─────────────────────┴───────────────────┴───────────────────┐
+│                 Private App Subnets (2 AZs)                │
+│  ┌─────────────────┐              ┌─────────────────────┐   │
+│  │  ECS Service 1  │              │  ECS Service 2      │   │
+│  │ (Reader-8000)   │              │ (Writer-8000)       │   │
+│  └─────────────────┘              └─────────────────────┘   │
+└─────────────────────┬───────────────────┬───────────────────┘
+                      │                   │
+┌─────────────────────┴───────────────────┴───────────────────┐
+│                Private Data Subnets (2 AZs)                │
+│  ┌─────────────────┐              ┌─────────────────────┐   │
+│  │   RDS Primary   │              │   RDS Standby       │   │
+│  │   PostgreSQL    │              │   (Multi-AZ)        │   │
+│  └─────────────────┘              └─────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Configuration Management
+
+**40+ Configurable Variables** including:
+- Environment-specific settings (UAT/Production)
+- Network CIDR blocks and subnet configurations
+- Database parameters and scaling options
+- Security settings and compliance controls
+- Monitoring thresholds and alerting preferences
+
 ## ☁️ AWS Deployment
 
 ### Infrastructure Provisioning
@@ -112,24 +199,49 @@ docker-compose exec writer-service python manage.py test
 # 1. Configure AWS credentials
 aws configure
 
-# 2. Initialize Terraform
-cd infrastructure/terraform
+# 2. Navigate to environment-specific configuration
+cd infrastructure/terraform/envs/uat  # or prod
+
+# 3. Initialize Terraform
 terraform init
 
-# 3. Plan deployment
+# 4. Validate configuration
+terraform validate
+./validate.sh  # Custom validation script
+
+# 5. Plan deployment
 terraform plan -var-file="terraform.tfvars"
 
-# 4. Deploy infrastructure
+# 6. Deploy infrastructure
 terraform apply
+
+# 7. Verify deployment
+terraform output
 ```
 
 ### Environment Configuration
 
-| Environment | Domain | Purpose |
-|-------------|--------|----------|
-| **Development** | localhost:8000/8001 | Local development |
-| **UAT** | api.effiecancode.buzz | User acceptance testing |
-| **Production** | api-prod.effiecancode.buzz | Production workloads |
+| Environment | Domain | Purpose | Infrastructure |
+|-------------|--------|---------|----------------|
+| **Development** | localhost:8000/8001 | Local development | Docker Compose |
+| **UAT** | api.effiecancode.buzz | User acceptance testing | Full AWS stack |
+| **Production** | api-prod.effiecancode.buzz | Production workloads | Multi-AZ deployment |
+
+### Infrastructure Outputs
+
+Terraform provides **15+ critical outputs** for CI/CD integration:
+
+```bash
+# Key infrastructure endpoints
+terraform output website_url              # https://api.effiecancode.buzz
+terraform output alb_dns_name             # ALB endpoint
+terraform output rds_endpoint             # Database connection
+terraform output ecr_repository_reader_url # Reader service registry
+terraform output ecr_repository_writer_url # Writer service registry
+terraform output cloudfront_domain_name   # CDN endpoint
+terraform output ecs_cluster_name         # ECS cluster identifier
+terraform output vpc_flow_logs_bucket_name # Security logging bucket
+```
 
 ## Monitoring & Observability
 
@@ -140,13 +252,15 @@ terraform apply
 
 ### Alerting Thresholds
 
-| Metric | Threshold | Action |
-|--------|-----------|--------|
-| ECS CPU Utilization | > 80% | Scale out tasks |
-| ECS Memory Utilization | > 80% | Scale out tasks |
-| ALB Unhealthy Targets | > 0 | Immediate alert |
-| RDS CPU Utilization | > 80% | Performance alert |
-| Application Error Rate | > 5% | Critical alert |
+| Metric | Threshold | Action | Module |
+|--------|-----------|--------|--------|
+| ECS CPU Utilization | > 80% | Scale out tasks | cloudwatch-ecs.tf |
+| ECS Memory Utilization | > 80% | Scale out tasks | cloudwatch-ecs.tf |
+| ALB Unhealthy Targets | > 0 | Immediate alert | cloudwatch.tf |
+| RDS CPU Utilization | > 80% | Performance alert | cloudwatch.tf |
+| Application Error Rate | > 5% | Critical alert | cloudwatch.tf |
+| WAF Blocked Requests | > 100/min | Security alert | waf.tf |
+| CloudTrail API Calls | Anomaly | Audit alert | cloudtrail.tf |
 
 ### Log Aggregation
 ```bash
@@ -189,6 +303,20 @@ DevOps-ECS-distributed-Django/
 │   └── 📄 requirements.txt   # Python dependencies
 ├── 📁 infrastructure/        # Infrastructure as Code
 │   └── 📁 terraform/         # AWS resource definitions
+│       ├── 📁 envs/          # Environment-specific configs
+│       │   ├── 📁 uat/       # UAT environment
+│       │   └── 📁 prod/      # Production environment
+│       └── 📁 modules/       # 21 Terraform modules
+│           ├── 📄 vpc.tf     # Network architecture
+│           ├── 📄 ecs.tf     # Container orchestration
+│           ├── 📄 rds.tf     # Database management
+│           ├── 📄 alb.tf     # Load balancing
+│           ├── 📄 waf.tf     # Web application firewall
+│           ├── 📄 cloudfront.tf # CDN distribution
+│           ├── 📄 cloudwatch.tf # Monitoring
+│           ├── 📄 cloudtrail.tf # Audit logging
+│           ├── 📄 secretsmanager.tf # Credential management
+│           └── 📄 ... (12 more modules)
 ├── 📁 scripts/               # Automation scripts
 ├── 📄 docker-compose.yml     # Local development setup
 ├── 📄 ecs-monitoring.md      # Monitoring documentation
