@@ -7,11 +7,14 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Create non-root user
-RUN groupadd -r django && useradd -r -g django django
-
 # Set work directory
 WORKDIR /app
+
+# Copy .env file to the container
+COPY .env .env
+
+# copy dependancies
+COPY requirements.txt .
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -21,23 +24,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy project files first
-COPY . .
-
 # Install Python dependencies
-COPY ../../requirements.txt .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
-# Copy .env file to the container
-COPY .env .env
+# Copy project files
+COPY . .
 
 # Give django.sh execute permissions and change ownership
-RUN chmod +x /app/django.sh && \
-    chown -R django:django /app
-
-# Switch to non-root user
-USER django
+RUN chmod +x /app/django.sh
 
 # Expose port 8000
 EXPOSE 8000
