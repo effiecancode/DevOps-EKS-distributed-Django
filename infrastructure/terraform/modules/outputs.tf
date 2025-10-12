@@ -53,9 +53,18 @@ output "alb_dns_name" {
   value = aws_lb.application_load_balancer.dns_name
 }
 
-# ecr repository url
+# ecr repository urls
+output "ecr_repository_reader_url" {
+  value = aws_ecr_repository.ecr_repository_reader.repository_url
+}
+
+output "ecr_repository_writer_url" {
+  value = aws_ecr_repository.ecr_repository_writer.repository_url
+}
+
+# backward compatibility - points to reader repository
 output "ecr_repository_url" {
-  value = aws_ecr_repository.ecr_repository.repository_url
+  value = aws_ecr_repository.ecr_repository_reader.repository_url
 }
 
 # cloudfront distribution id
