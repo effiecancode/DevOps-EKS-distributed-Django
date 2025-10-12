@@ -5,8 +5,8 @@ from django.http import JsonResponse
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 
-from shared.models import Library
-from shared.serializers import LibrarySerializer
+from .models import Library
+from .serializers import LibrarySerializer
 
 # Health check endpoint
 def health_check(request):

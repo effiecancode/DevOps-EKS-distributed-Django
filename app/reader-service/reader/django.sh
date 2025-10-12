@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "create migrations"
-python manage.py makemigrations shared
+python manage.py makemigrations reader
 echo "==================================="
 
 echo "migrate"

@@ -21,16 +21,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
+# Copy project files first
+COPY . .
+
 # Install Python dependencies
 COPY ../../requirements.txt .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
-
-# Copy shared module first
-COPY ../../shared /app/shared
-
-# Copy project files
-COPY . .
 
 # Copy .env file to the container
 COPY .env .env
