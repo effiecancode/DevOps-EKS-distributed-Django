@@ -32,7 +32,7 @@ ALLOWED_HOSTS = ['*',
                  'localhost',]
 
 
-CSRF_TRUSTED_ORIGINS = ['django-api-uat-alb-869293035.eu-west-1.elb.amazonaws.com']
+CSRF_TRUSTED_ORIGINS = ['https://django-api-uat-alb-869293035.eu-west-1.elb.amazonaws.com']
 
 # Application definition
 
