@@ -3,6 +3,9 @@ A production-grade multi-account AWS architecture implementing microservices on 
 
 
 ## Architecture Overview
+
+![AWS ECS](https://i.imgur.com/a/n2FMuHV.png)
+
 Services Architecture
 Reader Service (READ/DELETE Operations)
 
