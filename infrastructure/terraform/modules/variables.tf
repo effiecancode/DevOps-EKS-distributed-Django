@@ -197,3 +197,10 @@ variable "enable_vpc_flow_logs" {
   type        = bool
   default     = true
 }
+
+# monitoring variables
+variable "alert_email" {
+  description = "email for alerts"
+  type        = string
+  default     = "faitheffie25@gmail.com"
+}

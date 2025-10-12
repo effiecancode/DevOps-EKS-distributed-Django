@@ -1,39 +1,24 @@
-## Services microservice architecture from
+# Application Services
 
-├── shared/
-│   ├── __init__.py
-│   ├── models.py              # Shared database models
-│   ├── serializers.py         # Shared DRF serializers
-│   └── permissions.py
-├── apps/
-│   ├── reader-service/
-│   │   ├── config/
-│   │   │   ├── __init__.py
-│   │   │   ├── settings.py
-│   │   │   ├── urls.py
-│   │   │   └── wsgi.py
-│   │   ├── api/
-│   │   │   ├── __init__.py
-│   │   │   ├── views.py       # Read & Delete views only
-│   │   │   ├── urls.py
-│   │   │   └── middleware.py
-│   │   ├── manage.py
-│   │   ├── requirements.txt
-│   │   ├── Dockerfile
-│   │   └── .env.example
-│   └── writer-service/
-│       ├── config/
-│       │   ├── __init__.py
-│       │   ├── settings.py
-│       │   ├── urls.py
-│       │   └── wsgi.py
-│       ├── api/
-│       │   ├── __init__.py
-│       │   ├── views.py       # Create & Update views only
-│       │   ├── urls.py
-│       │   └── middleware.py
-│       ├── manage.py
-│       ├── requirements.txt
-│       ├── Dockerfile
-│       └── .env.example
-└── docker-compose.yml
+## CQRS Architecture
+
+| Service | Operations | Port | Purpose |
+|---------|------------|------|----------|
+| **Reader** | GET, DELETE | 8000 | Data retrieval |
+| **Writer** | POST, PUT, PATCH | 8001 | Data manipulation |
+
+## Structure
+
+```
+app/
+├── reader-service/         # Read operations service
+├── writer-service/         # Write operations service
+├── requirements.txt        # Python dependencies
+└── .env                   # Environment variables
+```
+
+## Endpoints
+
+- **Reader**: http://api.effiecancode.buzz
+- **Writer**: http://api.effiecancode.buzz
+- **Health**: `/health/` on both services
