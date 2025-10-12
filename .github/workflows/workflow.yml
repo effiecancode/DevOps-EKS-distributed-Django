@@ -7,14 +7,14 @@ on:
     branches: [ "main" ]
 
 env:
-  AWS_REGION: us-east-1
-  ECR_REPOSITORY_READER: sil-reader
-  ECR_REPOSITORY_WRITER: sil-writer
+  AWS_REGION: eu-west-1
+  ECR_REPOSITORY_READER: reader-service
+  ECR_REPOSITORY_WRITER: writer-service
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
