@@ -18,8 +18,8 @@ resource "aws_cloudwatch_metric_alarm" "ecs_cpu_high" {
   alarm_actions       = [aws_sns_topic.alerts.arn]
 
   dimensions = {
-    ServiceName = aws_ecs_service.reader.name
-    ClusterName = aws_ecs_cluster.main.name
+    ServiceName = aws_ecs_service.ecs_service1.name
+    ClusterName = aws_ecs_cluster.ecs_cluster.name
   }
 }
 
@@ -36,8 +36,8 @@ resource "aws_cloudwatch_metric_alarm" "ecs_memory_high" {
   alarm_actions       = [aws_sns_topic.alerts.arn]
 
   dimensions = {
-    ServiceName = aws_ecs_service.reader.name
-    ClusterName = aws_ecs_cluster.main.name
+    ServiceName = aws_ecs_service.ecs_service1.name
+    ClusterName = aws_ecs_cluster.ecs_cluster.name
   }
 }
 
@@ -55,7 +55,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_unhealthy_targets" {
   alarm_actions       = [aws_sns_topic.alerts.arn]
 
   dimensions = {
-    LoadBalancer = aws_lb.main.arn_suffix
+    LoadBalancer = aws_lb.application_load_balancer.arn_suffix
   }
 }
 

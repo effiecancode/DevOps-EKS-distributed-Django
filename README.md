@@ -52,7 +52,7 @@
 | Docker Compose | 2.x+ | Local orchestration |
 | Terraform | 1.5.x+ | Infrastructure provisioning |
 | Python | 3.11+ | Application runtime |
-| Git | 2.x+ | Version control |
+| Git | 2.x+ | Version control (Git Flow) |
 
 ### One-Command Setup
 
@@ -223,54 +223,90 @@ locust -f tests/load/locustfile.py --host=http://localhost:8000
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/books/` | List all items |
-| GET | `/books/{id}/` | Retrieve specific item |
-| DELETE | `/books/{id}/delete` | Delete specific item |
+| GET | `/books/` | List all books |
+| GET | `/books/{id}/` | Retrieve specific book |
 | GET | `/health/` | Health check |
 
 ### Writer Service Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/books/create` | Create new item |
-| PUT | `books/{id}/update` | Update entire item |
+| POST | `/books/create/` | Create new book |
+| PUT | `/books/{id}/update/` | Update entire book |
+| DELETE | `/books/{id}/delete/` | Delete specific book |
 | GET | `/health/` | Health check |
 
 ### Example API Usage
 
 ```bash
-# Create item (Writer Service)
-curl -X POST http://localhost:8001/api/books/create/ \
+# Create book (Writer Service)
+curl -X POST https://api.effiecancode.buzz/books/create/ \
   -H "Content-Type: application/json" \
-  -d '{"name": "Sample Item", "description": "Test item"}'
+  -d '{"title": "Sample Book", "author": "Author Name", "description": "Book description"}'
 
-# Retrieve item (Reader Service)
-curl http://localhost:8000/books/1/
+# Retrieve books (Reader Service)
+curl https://api.effiecancode.buzz/books/
 
-# Update item (Writer Service)
-curl -X PATCH http://localhost:8001/books/1/ \
+# Retrieve specific book (Reader Service)
+curl https://api.effiecancode.buzz/books/1/
+
+# Update book (Writer Service)
+curl -X PUT https://api.effiecancode.buzz/books/1/update/ \
   -H "Content-Type: application/json" \
-  -d '{"description": "Updated description"}'
+  -d '{"title": "Updated Title", "author": "Updated Author", "description": "Updated description"}'
+
+# Delete book (Writer Service)
+curl -X DELETE https://api.effiecancode.buzz/books/1/delete/
 ```
 
 ---
 
 ## Contributing
 
+### Git Workflow
+This project uses **Git Flow** for branch management:
+
+```bash
+# Initialize git flow
+git flow init
+
+# Start a new feature
+git flow feature start amazing-feature
+
+# Finish a feature
+git flow feature finish amazing-feature
+
+# Start a release
+git flow release start 1.0.0
+
+# Start a hotfix
+git flow hotfix start critical-fix
+```
+
+### Commit Standards
+Use the automated commit script for consistent commit messages:
+
+```bash
+# Use commit.py for standardized commits
+python commit.py
+
+# This will prompt you for:
+# - Commit type (feat, fix, docs, style, refactor, test, chore)
+# - Scope (optional)
+# - Description
+# - Breaking changes (if any)
+```
+
+### Contribution Steps
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Initialize Git Flow: `git flow init`
+3. Start a feature: `git flow feature start your-feature-name`
+4. Make your changes
+5. Commit using: `python commit.py`
+6. Finish the feature: `git flow feature finish your-feature-name`
+7. Push to your fork: `git push origin develop`
+8. Open a Pull Request to the `develop` branch
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Support
-
-For questions and support, please open an issue in the GitHub repository.
-
----
-
-**Built with ❤️ for enterprise-grade reliability and scalability**
