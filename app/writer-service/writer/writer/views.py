@@ -12,6 +12,32 @@ from .serializers import LibrarySerializer
 def health_check(request):
     return JsonResponse({'status': 'healthy', 'service': 'writer'})
 
+# Root endpoint - handles both GET and POST
+@api_view(['GET', 'POST'])
+def api_root(request):
+    if request.method == 'GET':
+        return Response({
+            'message': 'Writer Service API',
+            'endpoints': {
+                'POST /': 'Create a book',
+                'POST /books/create/': 'Create a book',
+                'PUT /books/{id}/update/': 'Update a book',
+                'GET /health/': 'Health check'
+            },
+            'example': {
+                'title': 'Book Title',
+                'author': 'Author Name', 
+                'description': 'Book Description'
+            }
+        })
+    
+    # POST request - create book
+    serializer = LibrarySerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=201)
+    return Response(serializer.errors, status=400)
+
 #create a book
 @api_view(['POST'])
 def createBook(request):

@@ -59,7 +59,7 @@ resource "aws_ecs_task_definition" "ecs_task_definition_service1" {
         },
         {
           name = "DB_HOST"
-          value = aws_db_instance.database_instance.endpoint
+          value = aws_db_instance.database_instance.address
         },
         {
           name = "DB_PORT"
@@ -121,7 +121,7 @@ resource "aws_ecs_task_definition" "ecs_task_definition_service2" {
         },
         {
           name = "DB_HOST"
-          value = aws_db_instance.database_instance.endpoint
+          value = aws_db_instance.database_instance.address
         },
         {
           name = "DB_PORT"
